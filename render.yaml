@@ -2,6 +2,7 @@ services:
   - type: web
     name: phone-verification-registration
     runtime: node
+    plan: free
     buildCommand: npm ci
     startCommand: npm start
     healthCheckPath: /api/session
@@ -17,4 +18,6 @@ services:
 
 databases:
   - name: phone-verification-registration-db
+    databaseName: phone_verification_registration
+    user: phone_app
     plan: free
