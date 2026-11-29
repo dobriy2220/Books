@@ -11,4 +11,10 @@ services:
       - key: SESSION_SECRET
         generateValue: true
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: phone-verification-registration-db
+          property: connectionString
+
+databases:
+  - name: phone-verification-registration-db
+    plan: free
