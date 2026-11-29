@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Заполните форму регистрации.">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="CSS.css">
+</head>
+<body>
+    <main class="page">
+        <section class="registration" aria-labelledby="page-title">
+            <div class="registration-heading">
+                <h1 id="page-title" data-i18n="title">Регистрация</h1>
+                <label class="language-picker" aria-label="Язык">
+                    <select id="language-select" aria-label="Выберите язык">
+                        <option value="ru">Русский⌄</option>
+                        <option value="en">English⌄</option>
+                        <option value="tg">Тоҷикӣ⌄</option>
+                    </select>
+                </label>
+            </div>
+            <p class="intro" data-i18n="intro">Введите свои данные, чтобы зарегистрироваться.</p>
+            <p class="notice" id="hosting-notice" role="status" hidden>
+                GitHub Pages показывает только страницу. Для регистрации и проверки пароля нужен отдельный сервер с API.
+            </p>
+
+            <form class="registration-form" id="registration-form">
+                <div class="form-field">
+                    <label for="name" data-i18n="name">Имя</label>
+                    <input
+                        id="name"
+                        name="name"
+                        type="text"
+                        autocomplete="given-name"
+                        placeholder="Например, Фаррух"
+                        required
+                    >
+                </div>
+
+                <div class="form-field">
+                    <label for="phone" data-i18n="phone">Телефон</label>
+                    <div class="phone-input">
+                        <span class="phone-prefix">+992</span>
+                        <input
+                            id="phone"
+                            name="phone"
+                            type="tel"
+                            inputmode="numeric"
+                            autocomplete="tel"
+                            placeholder="900123456"
+                            pattern="[0-9]{7,12}"
+                            maxlength="12"
+                            required
+                        >
+                    </div>
+                    <small class="field-help" data-i18n="phoneHelp">Введите номер без кода страны.</small>
+                </div>
+
+                <div class="form-field">
+                    <label for="country" data-i18n="country">Страна</label>
+                    <select id="country" name="country">
+                        <option value="" disabled selected>Выберите страну</option>
+                        <option value="china">Китай</option>
+                        <option value="usa">США</option>
+                        <option value="tajikistan">Таджикистан</option>
+                        <option value="india">Индия</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="registration-pin" data-i18n="passwordCreate">Создайте пароль</label>
+                    <input
+                        id="registration-pin"
+                        name="pin"
+                        type="password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        maxlength="64"
+                        placeholder="Минимум 8 символов"
+                        required
+                    >
+                    <small class="field-help" data-i18n="passwordHelp">Минимум 8 символов. Можно использовать буквы, цифры или их комбинацию.</small>
+                </div>
+
+                <button type="submit" data-i18n="register">Зарегистрироваться</button>
+                <p class="message" id="registration-message" role="alert" aria-live="polite"></p>
+            </form>
+            <button class="secondary-button" type="button" id="show-login" data-i18n="showLogin">Уже есть аккаунт? Войти</button>
+
+            <form class="registration-form" id="login-form" hidden>
+                <h2>Войти в свой аккаунт</h2>
+                <div class="form-field">
+                    <label for="login-phone" data-i18n="phone">Телефон</label>
+                    <div class="phone-input">
+                        <span class="phone-prefix">+992</span>
+                        <input
+                            id="login-phone"
+                            name="phone"
+                            type="tel"
+                            inputmode="numeric"
+                            autocomplete="username"
+                            placeholder="900123456"
+                            pattern="[0-9]{7,12}"
+                            maxlength="12"
+                            required
+                        >
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label for="login-pin" data-i18n="password">Пароль</label>
+                    <input
+                        id="login-pin"
+                        name="pin"
+                        type="password"
+                        autocomplete="current-password"
+                        minlength="8"
+                        maxlength="64"
+                        required
+                    >
+                </div>
+                <button type="submit">Войти</button>
+                <p class="message" id="login-message" role="alert" aria-live="polite"></p>
+                <button class="secondary-button" type="button" id="show-registration">Создать аккаунт</button>
+            </form>
+        </section>
+    </main>
+    <dialog class="verification-dialog" id="verification-dialog" aria-labelledby="verification-title">
+        <section class="verification-content">
+            <h2 id="verification-title" data-i18n="verificationTitle">Подтверждение регистрации</h2>
+            <p class="intro" data-i18n="verificationIntro">Повторите выбранный пароль для номера <strong id="phone-number"></strong>.</p>
+            <p class="notice" id="delivery-notice" hidden></p>
+            <p class="message" id="verification-load-message" role="alert" aria-live="polite"></p>
+            <form class="registration-form" id="verification-form" hidden>
+                <div class="form-field">
+                    <label for="verification-code" data-i18n="yourPassword">Ваш пароль</label>
+                    <input
+                        id="verification-code"
+                        name="code"
+                        type="password"
+                        autocomplete="current-password"
+                        minlength="8"
+                        maxlength="64"
+                        placeholder="Повторите пароль"
+                        required
+                    >
+                </div>
+                <button type="submit" id="verify-button">Подтвердить</button>
+                <p class="message" id="verification-message" role="alert" aria-live="polite"></p>
+                <button class="secondary-button" type="button" id="close-verification">Вернуться к форме</button>
+            </form>
+        </section>
+    </dialog>
+    <script src="app.js"></script>
+</body>
+</html>

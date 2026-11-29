@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подтверждение регистрации</title>
+    <link rel="stylesheet" href="CSS.css">
+</head>
+<body>
+    <main class="page">
+        <section class="registration" aria-labelledby="page-title">
+            <h1 id="page-title">Подтверждение регистрации</h1>
+            <p class="intro">Повторите выбранный пароль для номера <strong id="phone-number"></strong>.</p>
+            <p class="notice" id="delivery-notice" hidden></p>
+            <p class="message" id="verification-load-message" role="alert" aria-live="polite"></p>
+            <form class="registration-form" id="verification-form" hidden>
+                <div class="form-field">
+                    <label for="verification-code">Ваш пароль</label>
+                    <input
+                        id="verification-code"
+                        name="code"
+                        type="password"
+                        autocomplete="current-password"
+                        minlength="8"
+                        maxlength="64"
+                        placeholder="Повторите пароль"
+                        required
+                    >
+                </div>
+                <button type="submit" id="verify-button">Подтвердить</button>
+                <p class="message" id="verification-message" role="alert" aria-live="polite"></p>
+            </form>
+            <a class="secondary-link" href="index.html">Вернуться к регистрации</a>
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>

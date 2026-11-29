@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Завершите регистрацию, ищите книги в открытых каталогах и переходите к доступным изданиям.">
+    <title>Библиотека книг</title>
+    <link rel="stylesheet" href="CSS.css">
+</head>
+<body>
+    <main class="library-page">
+        <header class="library-header">
+            <a class="library-brand" href="welcome.html" aria-label="Библиотека — главная">
+                <span class="brand-icon" aria-hidden="true">К</span>
+                <span>Книжная полка</span>
+            </a>
+            <button class="library-account" type="button" id="open-account">Личный кабинет</button>
+        </header>
+
+        <section class="library-hero" aria-labelledby="page-title">
+            <p class="library-eyebrow">ОТКРЫТАЯ БИБЛИОТЕКА</p>
+            <h1 id="page-title">Найдите свою следующую книгу</h1>
+            <p class="library-intro" id="welcome-message">Загружаем библиотеку…</p>
+            <form class="book-search" id="book-search-form" role="search">
+                <label class="visually-hidden" for="book-search">Название книги или автор</label>
+                <input
+                    id="book-search"
+                    name="search"
+                    type="search"
+                    placeholder="Название книги или автор"
+                    autocomplete="off"
+                    minlength="2"
+                >
+                <button type="submit">Найти книгу</button>
+            </form>
+            <p class="library-attribution">
+                Книжные каталоги:
+                <a href="https://gutendex.com/" target="_blank" rel="noopener noreferrer">Gutendex</a>
+                · <a href="https://openlibrary.org/" target="_blank" rel="noopener noreferrer">Open Library</a>
+                · <a href="https://books.google.com/" target="_blank" rel="noopener noreferrer">Google Books</a>
+            </p>
+        </section>
+
+        <section class="book-section" aria-labelledby="results-title">
+            <div class="book-section-heading">
+                <h2 id="results-title">Книги</h2>
+                <p id="book-count"></p>
+            </div>
+            <p class="book-status" id="book-status" role="status" aria-live="polite">Загружаем книги…</p>
+            <div class="book-grid" id="book-results"></div>
+        </section>
+
+        <p class="message library-error" id="welcome-error" role="alert" aria-live="polite"></p>
+    </main>
+    <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-title">
+        <section class="account-content">
+            <div class="account-heading">
+                <div>
+                    <p class="library-eyebrow">МОЙ ПРОФИЛЬ</p>
+                    <h2 id="account-title">Личный кабинет</h2>
+                </div>
+                <button class="account-close" type="button" id="close-account" aria-label="Закрыть">×</button>
+            </div>
+            <div class="account-profile">
+                <p id="account-name"></p>
+                <p id="account-phone"></p>
+            </div>
+            <div class="account-saved-heading">
+                <h3>Сохранённые книги</h3>
+                <p id="saved-book-count"></p>
+            </div>
+            <p class="message" id="saved-book-status" role="status" aria-live="polite"></p>
+            <div class="saved-book-grid" id="saved-book-list"></div>
+        </section>
+    </dialog>
+    <dialog class="reader-dialog" id="reader-dialog" aria-labelledby="reader-title">
+        <section class="reader-content">
+            <div class="reader-heading">
+                <h2 id="reader-title">Чтение книги</h2>
+                <button class="account-close" type="button" id="close-reader" aria-label="Закрыть">×</button>
+            </div>
+            <p class="message" id="reader-status" role="status" aria-live="polite"></p>
+            <article class="reader-text" id="reader-text"></article>
+        </section>
+    </dialog>
+    <script src="app.js"></script>
+</body>
+</html>
